@@ -1,13 +1,13 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { IEodReports } from 'src/app/helper/interface/IeodReport';
-import { IPlannTask } from 'src/app/helper/interface/IplanTask';
-import { IUser } from 'src/app/helper/interface/Iuser';
-import { api } from 'src/environment/environment';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { IEodReports } from "src/app/helper/interface/IeodReport";
+import { IPlannTask } from "src/app/helper/interface/IplanTask";
+import { IUser } from "src/app/helper/interface/Iuser";
+import { api } from "src/environment/environment";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class AdminService {
   constructor(private http: HttpClient) {}
@@ -26,11 +26,11 @@ export class AdminService {
   deleteUser(id: string) {
     return this.http.delete<IUser>(`${api.userApi}/${id}`);
   }
-  updateUser(id: string,data:IUser) {
-    return this.http.patch<IUser>(`${api.userApi}/${id}`,data);
+  updateUser(id: string, data: IUser) {
+    return this.http.patch<IUser>(`${api.userApi}/${id}`, data);
   }
-  addUser(data:IUser) {
-    return this.http.post<IUser>(`${api.userApi}`,data);
+  addUser(data: IUser) {
+    return this.http.post<IUser>(`${api.userApi}`, data);
   }
   getAllUser(): Observable<IUser[]> {
     return this.http.get<IUser[]>(`${api.userApi}?role=employee`);
@@ -45,13 +45,13 @@ export class AdminService {
 
   getCurentPlannTask(): Observable<IPlannTask[]> {
     return this.http.get<IPlannTask[]>(
-      `${api.planeTaskApi}?date=${this.getCurentDate()}`
+      `${api.planeTaskApi}?date=${this.getCurentDate()}`,
     );
   }
 
   getCurentEodReport(): Observable<IEodReports[]> {
     return this.http.get<IEodReports[]>(
-      `${api.eodApi}?date=${this.getCurentDate()}&userId!=null`
+      `${api.eodApi}?date=${this.getCurentDate()}&userId!=null`,
     );
   }
 

@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ComplianceComponent } from './compliance.component';
+import { ComplianceComponent } from "./compliance.component";
 
-describe('ComplianceComponent', () => {
+describe("ComplianceComponent", () => {
   let component: ComplianceComponent;
   let fixture: ComponentFixture<ComplianceComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ComplianceComponent]
+      declarations: [ComplianceComponent],
     });
     fixture = TestBed.createComponent(ComplianceComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

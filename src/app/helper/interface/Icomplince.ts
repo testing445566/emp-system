@@ -3,7 +3,7 @@ export interface ICompliance {
   email: string;
   department: string;
   status: string;
-  workingHours:  string;
-  tasksCompleted:  string;
+  workingHours: string;
+  tasksCompleted: string;
   submissionTime: string;
 }

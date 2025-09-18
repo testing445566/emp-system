@@ -1,18 +1,20 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from "@angular/core";
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   Validators,
-} from '@angular/forms';
-import { Router } from '@angular/router';
-import { HotToastService } from '@ngneat/hot-toast';
-import { AuthService } from 'src/app/services/auth/auth.service';
+} from "@angular/forms";
+import { Router } from "@angular/router";
+import { HotToastService } from "@ngneat/hot-toast";
+import { AuthService } from "src/app/services/auth/auth.service";
+import { LocalstorageService } from "src/app/services/localstorage.service";
+import { CheckUserService } from "src/app/services/user-role/check-user.service";
 
 @Component({
-  selector: 'app-sign-in',
-  templateUrl: './sign-in.component.html',
-  styleUrls: ['./sign-in.component.scss'],
+  selector: "app-sign-in",
+  templateUrl: "./sign-in.component.html",
+  styleUrls: ["./sign-in.component.scss"],
 })
 export class SignInComponent {
   signIn!: FormGroup;
@@ -21,59 +23,56 @@ export class SignInComponent {
     private fb: FormBuilder,
     private authService: AuthService,
     private toast: HotToastService,
-    private router: Router
+    private router: Router,
+    private localstorageService: LocalstorageService,
+    private checkUserService: CheckUserService
   ) {}
 
   ngOnInit(): void {
     this.signIn = this.fb.group({
       email: new FormControl(
-        '',
+        "",
         Validators.compose([Validators.required, Validators.email])
       ),
-      password: new FormControl('', Validators.compose([Validators.required])),
+      password: new FormControl("", Validators.compose([Validators.required])),
     });
   }
   get form() {
     return this.signIn.controls;
   }
 
-  userLogin() {
+  userLogin(): void {
     if (this.signIn.invalid) {
-      this.submit = true;
+      this.signIn.markAllAsTouched();
       return;
     }
     this.authService.loginUser(this.signIn.value).subscribe({
-      next: (res) => {
-        if (res.length > 0) {
-          localStorage.setItem('login', JSON.stringify(res[0]));
-          this.toast.success('Login sucessfully.');
-          this.router.navigate(['main']);
-          this.authService.activeUser(res[0].id, true).subscribe({
-            next: () => {},
-            error: () => {},
-          });
-        } else {
-          this.toast.warning('Email and password dose not match.');
-        }
+      next: (res: any) => {
+        this.localstorageService.localStorageSetItem("authToken", res.token);
+        this.localstorageService.localStorageSetItem(
+          "userRole",
+          JSON.stringify(res.userRols)
+        );
+        this.checkUserService.userRole.next(res.userRols);
       },
       error: (rej) => {
-        this.toast.warning('Network problem.');
+        this.toast.warning("Network problem.");
       },
     });
   }
 
   setDemoUser(action: string) {
     switch (action) {
-      case 'admin':
+      case "admin":
         this.signIn.patchValue({
-          email: 'admin@gmail.com',
-          password: 'Admin@123',
+          email: "admin@gmail.com",
+          password: "Admin@123",
         });
         break;
-      case 'user':
+      case "user":
         this.signIn.patchValue({
-          email: 'john.doe@company.com',
-          password: 'Test@123',
+          email: "john.doe@company.com",
+          password: "Test@123",
         });
         break;
     }

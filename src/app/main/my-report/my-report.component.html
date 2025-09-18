@@ -14,31 +14,26 @@
           type="date"
           name="toDate"
           id="toDate"
-          [max]="curentDate"
-          #formDate
-          [value]="curentDate"
-          (change)="getReports()"
+          [(ngModel)]="formDate"
+          (ngModelChange)="getReports()"
         />
       </label>
       <label for="toDate">
         To Date
         <input
           type="date"
-          #toDate
+          [min]="formDate"
           name="formDate"
-          id="formDate"
-          [value]="curentDate"
-          [max]="curentDate"
-          (change)="getReports()"
+          [(ngModel)]="toDate"
+          (ngModelChange)="getReports()"
         />
       </label>
       <div class="select-filter">
         Report Type
         <select
-          #reportType
           name="report-type"
-          id="report-type"
-          (change)="getReports()"
+          [(ngModel)]="reportType"
+          (ngModelChange)="getReports()"
         >
           <option selected value="allsubmissions">All Submissions</option>
           <option value="plannedtasksonly">Planned Tasks Only</option>
@@ -74,13 +69,13 @@
         <input
           type="text"
           id="search"
-          #search
           class="search-input"
-          (input)="getReports(search.value)"
+          [(ngModel)]="search"
+          (ngModelChange)="getReports()"
           placeholder="Search reports, employees, tasks..."
         />
       </label>
-      <button (click)="downloadCsvFile()">
+      <button>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -278,7 +273,7 @@
         </svg>
         <h6>Submitted Reports ({{ totalSubMissions }})</h6>
       </div>
-      <div class="show-date">{{ formDate.value }} to {{ toDate.value }}</div>
+      <div class="show-date">{{ formDate.value }} to {{ toDate || "" }}</div>
     </div>
     <table class="users-detail-table">
       <thead>
@@ -540,9 +535,7 @@
         </ng-container>
         <tr *ngIf="allReports.length < 1" class="border-bottom">
           <td colspan="6">
-            <div
-              class="all-reports-not-found-data"
-            >
+            <div class="all-reports-not-found-data">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="48"

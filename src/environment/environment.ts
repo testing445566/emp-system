@@ -1,5 +1,5 @@
 export const api = {
-  userApi: 'http://localhost:3000/users',
+  userApi: ' http://localhost:3000',
   planeTaskApi: 'http://localhost:3000/taskPlannReports',
   eodApi: 'http://localhost:3000/eodReports',
 };

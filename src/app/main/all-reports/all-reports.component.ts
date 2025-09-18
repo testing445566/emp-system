@@ -1,17 +1,17 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { IUser } from 'src/app/helper/interface/Iuser';
-import { AdminService } from 'src/app/services/admin/user/admin.service';
+import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
+import { IUser } from "src/app/helper/interface/Iuser";
+import { AdminService } from "src/app/services/admin/user/admin.service";
 
 @Component({
-  selector: 'app-all-reports',
-  templateUrl: './all-reports.component.html',
-  styleUrls: ['./all-reports.component.scss'],
+  selector: "app-all-reports",
+  templateUrl: "./all-reports.component.html",
+  styleUrls: ["./all-reports.component.scss"],
 })
 export class AllReportsComponent implements OnInit {
-  @ViewChild('formDate') formDate!: ElementRef;
-  @ViewChild('toDate') toDate!: ElementRef;
-  @ViewChild('selectEmployee') selectEmployee!: ElementRef;
-  @ViewChild('reportType') reportType!: ElementRef;
+  @ViewChild("formDate") formDate!: ElementRef;
+  @ViewChild("toDate") toDate!: ElementRef;
+  @ViewChild("selectEmployee") selectEmployee!: ElementRef;
+  @ViewChild("reportType") reportType!: ElementRef;
   employessName: string[] = [];
   allReports: any = [];
   showReports: any = [];
@@ -21,17 +21,17 @@ export class AllReportsComponent implements OnInit {
   activeEmployess: number = 0;
   miniDate =
     new Date().getFullYear() +
-    '-' +
-    String(new Date().getMonth() + 1).padStart(2, '0') +
-    '-' +
-    String(new Date().getDate()).padStart(2, '0');
+    "-" +
+    String(new Date().getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(new Date().getDate()).padStart(2, "0");
 
   curentDate =
     new Date().getFullYear() +
-    '-' +
-    String(new Date().getMonth() + 1).padStart(2, '0') +
-    '-' +
-    String(new Date().getDate()).padStart(2, '0');
+    "-" +
+    String(new Date().getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(new Date().getDate()).padStart(2, "0");
   constructor(private adminService: AdminService) {}
 
   ngOnInit(): void {
@@ -42,13 +42,13 @@ export class AllReportsComponent implements OnInit {
             const plannTask = res
               .map((val) => {
                 const userFind: IUser = user.find(
-                  (emp) => emp.id === val.userId
+                  (emp) => emp.id === val.userId,
                 ) as IUser;
                 if (!userFind) return undefined;
                 const date = new Date(val.createdAt).toLocaleString();
                 return {
                   ...val,
-                  type: 'Planned Tasks',
+                  type: "Planned Tasks",
                   name: userFind.name,
                   department: userFind.department,
                   createdAt: date,
@@ -61,13 +61,13 @@ export class AllReportsComponent implements OnInit {
                 const eodReports = res
                   .map((val) => {
                     const userFind: IUser = user?.find(
-                      (emp) => emp.id === val.userId
+                      (emp) => emp.id === val.userId,
                     ) as IUser;
                     if (!userFind) return undefined;
                     const date = new Date(val.createdAt).toLocaleString();
                     return {
                       ...val,
-                      type: 'EOD Report',
+                      type: "EOD Report",
                       name: userFind.name,
                       department: userFind.department,
                       createdAt: date,
@@ -97,13 +97,13 @@ export class AllReportsComponent implements OnInit {
     if (dateForm.value > dateToDate.value) {
       dateToDate.value = dateForm.value;
     }
-    const formDate = dateForm.value.split('-');
-    const toDate = dateToDate.value.split('-');
+    const formDate = dateForm.value.split("-");
+    const toDate = dateToDate.value.split("-");
 
     const fDate = new Date(+formDate[0], +formDate[1], +formDate[2]);
     const tDate = new Date(+toDate[0], +toDate[1], +toDate[2]);
     const allReport = this.allReports.filter((val: any) => {
-      const date = val.date.split('/').reverse();
+      const date = val.date.split("/").reverse();
       const newDate = new Date(+date[0], +date[1], +date[2]);
       return fDate <= newDate && tDate >= newDate;
     });
@@ -123,10 +123,10 @@ export class AllReportsComponent implements OnInit {
           .trim();
 
         return (
-          (employee === 'all'
+          (employee === "all"
             ? true
             : val.name?.toString().toLowerCase().trim() === employee) &&
-          (type === 'all'
+          (type === "all"
             ? true
             : val.type?.toString().toLowerCase().trim() === type) &&
           (search
@@ -142,17 +142,17 @@ export class AllReportsComponent implements OnInit {
                   ?.toString()
                   .toLowerCase()
                   .trim()
-                  .includes(search?.toString().toLowerCase().trim())
+                  .includes(search?.toString().toLowerCase().trim()),
               )
             : true)
         );
       });
     this.totalReports = this.showReports.length;
     this.eodReports = this.showReports.filter(
-      (val: any) => val.type === 'EOD Report'
+      (val: any) => val.type === "EOD Report",
     ).length;
     this.plannTasks = this.showReports.filter(
-      (val: any) => val.type === 'Planned Tasks'
+      (val: any) => val.type === "Planned Tasks",
     ).length;
     this.adminService.getActiveEmployee().subscribe({
       next: (res) => {
@@ -162,38 +162,38 @@ export class AllReportsComponent implements OnInit {
   }
   toggelButton(card: HTMLElement, svg: HTMLElement) {
     if (card.offsetHeight < 10) {
-      card.style.padding = '0 1.5rem 1.5rem 1rem';
-      card.style.height = card.scrollHeight + 10 + 'px';
-      card.style.overflow = 'none';
-      svg.style.transform = 'rotate(-180deg)';
-      card.style.borderTop = '1px solid rgb(243, 244, 246)';
+      card.style.padding = "0 1.5rem 1.5rem 1rem";
+      card.style.height = card.scrollHeight + 10 + "px";
+      card.style.overflow = "none";
+      svg.style.transform = "rotate(-180deg)";
+      card.style.borderTop = "1px solid rgb(243, 244, 246)";
     } else {
-      card.style.height = '0px';
-      card.style.padding = '0px';
-      card.style.overflow = 'hidden';
-      svg.style.transform = 'rotate(0deg)';
-      card.style.borderTop = '0px solid rgb(243, 244, 246)';
+      card.style.height = "0px";
+      card.style.padding = "0px";
+      card.style.overflow = "hidden";
+      svg.style.transform = "rotate(0deg)";
+      card.style.borderTop = "0px solid rgb(243, 244, 246)";
     }
   }
 
   downloadCsvFile() {
     const data = this.showReports;
-    let csvContent = 'data:text/csv;charset=utf-8,';
+    let csvContent = "data:text/csv;charset=utf-8,";
     const headers = Object.keys(data[0]);
-    csvContent += headers.join(',') + '\n';
+    csvContent += headers.join(",") + "\n";
     data.forEach(function (row: any) {
       let rowData = headers
         .map((header) => {
           const value = String(row[header]);
-          return value.includes(',') ? `"${value}"` : value;
+          return value.includes(",") ? `"${value}"` : value;
         })
-        .join(',');
-      csvContent += rowData + '\n';
+        .join(",");
+      csvContent += rowData + "\n";
     });
     const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', 'my_data.csv');
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "my_data.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

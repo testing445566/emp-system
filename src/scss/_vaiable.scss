@@ -155,9 +155,9 @@ $eodTimeBorderColor: rgb(191 219 254);
 $eodTimeTextColor: rgb(30 64 175);
 $eodTimePadding: 0.25rem 0.75rem;
 
-
-$boxshadow: var(--tw-ring-offset-shadow, 0 0 #0000),
-  var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+$boxshadow:
+  var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+  var(--tw-shadow);
 
 $signInBgColor: hsl(223.85deg 100% 94.9%);
 $signInIconeBg: hsl(214.29deg 94.59% 92.75%);

@@ -8,6 +8,6 @@ export interface IUser {
   position: string;
   role: string;
   isActive: boolean;
-  password:string;
-  master?:boolean;
+  password: string;
+  master?: boolean;
 }

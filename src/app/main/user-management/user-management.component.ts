@@ -1,17 +1,17 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from "@angular/core";
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   Validators,
-} from '@angular/forms';
-import { IUser } from 'src/app/helper/interface/Iuser';
-import { AdminService } from 'src/app/services/admin/user/admin.service';
+} from "@angular/forms";
+import { IUser } from "src/app/helper/interface/Iuser";
+import { AdminService } from "src/app/services/admin/user/admin.service";
 
 @Component({
-  selector: 'app-user-management',
-  templateUrl: './user-management.component.html',
-  styleUrls: ['./user-management.component.scss'],
+  selector: "app-user-management",
+  templateUrl: "./user-management.component.html",
+  styleUrls: ["./user-management.component.scss"],
 })
 export class UserManagementComponent {
   addUser!: FormGroup;
@@ -20,42 +20,45 @@ export class UserManagementComponent {
   addNewUserModalToggel: boolean = false;
   showDisplay: IUser[] = [];
   id!: string;
-  constructor(private fb: FormBuilder, private adminService: AdminService) {}
+  constructor(
+    private fb: FormBuilder,
+    private adminService: AdminService,
+  ) {}
 
   ngOnInit(): void {
     this.addUser = this.fb.group({
-      name: new FormControl('', Validators.compose([Validators.required])),
+      name: new FormControl("", Validators.compose([Validators.required])),
       email: new FormControl(
-        '',
+        "",
         Validators.compose([
           Validators.required,
           Validators.pattern(/(.+)@(.+){2,}\.(.+){2,}/),
-        ])
+        ]),
       ),
       role: new FormControl(
-        'employee',
-        Validators.compose([Validators.required])
+        "employee",
+        Validators.compose([Validators.required]),
       ),
       department: new FormControl(
-        '',
-        Validators.compose([Validators.required])
+        "",
+        Validators.compose([Validators.required]),
       ),
-      position: new FormControl('', Validators.compose([Validators.required])),
+      position: new FormControl("", Validators.compose([Validators.required])),
       phone: new FormControl(
-        '',
+        "",
         Validators.compose([
           Validators.required,
           Validators.pattern(/^(\+\d{1,3}[- ]?)?\d{10}$/),
-        ])
+        ]),
       ),
       password: new FormControl(
-        '',
+        "",
         Validators.compose([
           Validators.required,
           Validators.pattern(
-            /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
+            /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
           ),
-        ])
+        ]),
       ),
     });
 
@@ -67,31 +70,31 @@ export class UserManagementComponent {
     });
   }
 
-  openModal(action: string = 'open') {
+  openModal(action: string = "open") {
     this.addUser.reset();
     this.addUser.patchValue({
-      role: 'employee',
+      role: "employee",
     });
     this.update = false;
-    this.addNewUserModalToggel = action === 'open' ? true : false;
-    this.addUser.get('role')?.enable();
-    this.addUser.get('password')?.enable();
+    this.addNewUserModalToggel = action === "open" ? true : false;
+    this.addUser.get("role")?.enable();
+    this.addUser.get("password")?.enable();
   }
 
   getUser(id: string) {
-    const user = localStorage.getItem('login');
+    const user = localStorage.getItem("login");
     if (!user) return;
     this.adminService.getUser(id).subscribe((val) => {
       this.id = val.id;
       if (val.master && val.id !== JSON.parse(user).id) {
-        this.addUser.get('password')?.disable();
-        this.addUser.get('role')?.disable();
+        this.addUser.get("password")?.disable();
+        this.addUser.get("role")?.disable();
       } else {
-        this.addUser.get('role')?.enable();
-        this.addUser.get('password')?.enable();
+        this.addUser.get("role")?.enable();
+        this.addUser.get("password")?.enable();
       }
       if (val.master) {
-        this.addUser.get('role')?.disable();
+        this.addUser.get("role")?.disable();
       }
       this.addUser.patchValue({
         name: val.name,
@@ -121,7 +124,7 @@ export class UserManagementComponent {
 
   deleteUser(id: string) {
     const result = confirm(
-      'Are you sure you want to delete this user? This action cannot be undone.'
+      "Are you sure you want to delete this user? This action cannot be undone.",
     );
     if (result) {
       this.adminService.deleteUser(id).subscribe({
@@ -184,7 +187,7 @@ export class UserManagementComponent {
             ?.toString()
             .toLowerCase()
             .trim()
-            .includes(search?.toString().toLowerCase().trim())
+            .includes(search?.toString().toLowerCase().trim()),
         );
       });
     } else {

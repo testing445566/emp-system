@@ -1,13 +1,13 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, map, Observable } from 'rxjs';
-import { IEodReports } from 'src/app/helper/interface/IeodReport';
-import { IPlannTask } from 'src/app/helper/interface/IplanTask';
-import { IUser } from 'src/app/helper/interface/Iuser';
-import { api } from 'src/environment/environment';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { BehaviorSubject, map, Observable } from "rxjs";
+import { IEodReports } from "src/app/helper/interface/IeodReport";
+import { IPlannTask } from "src/app/helper/interface/IplanTask";
+import { IUser } from "src/app/helper/interface/Iuser";
+import { api } from "src/environment/environment";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class UserService {
   date = new Date();
@@ -21,7 +21,7 @@ export class UserService {
   };
 
   eodReports = {
-    challenges: '',
+    challenges: "",
     completedTasks: [],
     date: this.getLiveDate(),
     editCount: -1,
@@ -35,6 +35,41 @@ export class UserService {
   planntaskReport = new BehaviorSubject<IPlannTask>(this.planTaskReport);
 
   constructor(private http: HttpClient) {}
+
+  getDashboardData(): Observable<any> {
+    return this.http.get(api.userApi + "/dashboard");
+  }
+
+  getPlannTaskReport(): Observable<IPlannTask> {
+    return this.http.get<IPlannTask>(`${api.userApi}/currentDayPlan`);
+  }
+
+  postPlanTaskReport(planReport: IPlannTask): Observable<IPlannTask> {
+    return this.http.post<IPlannTask>(
+      `${api.userApi}/createCurrentDayPlan`,
+      planReport
+    );
+  }
+
+  getEodReport(): Observable<IEodReports> {
+    return this.http.get<IEodReports>(`${api.userApi}/createCurrentDayEod`);
+  }
+
+  postEodReport(eodRepoert: IEodReports): Observable<IEodReports> {
+    return this.http.post<IEodReports>(
+      `${api.userApi}/createCurrentDayEod`,
+      eodRepoert
+    );
+  }
+
+  getProfileInfo(): Observable<IUser> {
+    return this.http.get<IUser>(`${api.userApi}/profile`);
+  }
+
+  postProfileInfo(user: IUser) {
+    return this.http.post<IUser>(`${api.userApi}/profile`, user);
+  }
+
   getLiveDate() {
     const date = new Date();
     const day = date.getDate();
@@ -44,23 +79,17 @@ export class UserService {
   }
 
   getUserDetails(): string {
-    const user = localStorage.getItem('login');
+    const user = localStorage.getItem("login");
     if (user) {
       return JSON.parse(user).id;
     }
-    return '';
+    return "";
   }
 
   getEodReports(): Observable<IEodReports[]> {
     const curentDate = this.getLiveDate();
     return this.http.get<IEodReports[]>(
       `${api.eodApi}?date=${curentDate}&userId=${this.getUserDetails()}`
-    );
-  }
-  getPlannTaskReport(): Observable<IPlannTask[]> {
-    const curentDate = this.getLiveDate();
-    return this.http.get<IPlannTask[]>(
-      `${api.planeTaskApi}?date=${curentDate}&userId=${this.getUserDetails()}`
     );
   }
 
@@ -114,7 +143,7 @@ export class UserService {
             today.getMonth(),
             today.getDate() - 7
           );
-          const date = report.date.split('/').reverse();
+          const date = report.date.split("/").reverse();
           const reportDate = new Date(+date[0], +date[1], +date[2]);
           const reportConvertDate = new Date(
             reportDate.getFullYear(),
@@ -135,37 +164,37 @@ export class UserService {
     );
   }
 
-  getEodReport(): Observable<IEodReports[]> {
-    return this.http.get<IEodReports[]>(`${api.eodApi}`).pipe(
-      map((val) =>
-        val.filter((report): boolean => {
-          const today = new Date();
-          const lastDay = new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            today.getDate() - 7
-          );
-          const date = report.date.split('/').reverse();
-          const reportDate = new Date(+date[0], +date[1], +date[2]);
-          const reportConvertDate = new Date(
-            reportDate.getFullYear(),
-            reportDate.getMonth() - 1,
-            reportDate.getDate()
-          );
+  // getEodReport(): Observable<IEodReports[]> {
+  //   return this.http.get<IEodReports[]>(`${api.eodApi}`).pipe(
+  //     map((val) =>
+  //       val.filter((report): boolean => {
+  //         const today = new Date();
+  //         const lastDay = new Date(
+  //           today.getFullYear(),
+  //           today.getMonth(),
+  //           today.getDate() - 7
+  //         );
+  //         const date = report.date.split("/").reverse();
+  //         const reportDate = new Date(+date[0], +date[1], +date[2]);
+  //         const reportConvertDate = new Date(
+  //           reportDate.getFullYear(),
+  //           reportDate.getMonth() - 1,
+  //           reportDate.getDate()
+  //         );
 
-          if (
-            today >= reportConvertDate &&
-            lastDay < reportConvertDate &&
-            report.userId === this.getUserDetails()
-          ) {
-            return true;
-          } else {
-            return false;
-          }
-        })
-      )
-    );
-  }
+  //         if (
+  //           today >= reportConvertDate &&
+  //           lastDay < reportConvertDate &&
+  //           report.userId === this.getUserDetails()
+  //         ) {
+  //           return true;
+  //         } else {
+  //           return false;
+  //         }
+  //       })
+  //     )
+  //   );
+  // }
   logOutUser(id: string): Observable<IUser> {
     const user = { isActive: false };
     return this.http.patch<IUser>(`${api.userApi}/${id}`, user);

@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { EndOfDayReporComponent } from './end-of-day-repor.component';
+import { EndOfDayReporComponent } from "./end-of-day-repor.component";
 
-describe('EndOfDayReporComponent', () => {
+describe("EndOfDayReporComponent", () => {
   let component: EndOfDayReporComponent;
   let fixture: ComponentFixture<EndOfDayReporComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [EndOfDayReporComponent]
+      declarations: [EndOfDayReporComponent],
     });
     fixture = TestBed.createComponent(EndOfDayReporComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

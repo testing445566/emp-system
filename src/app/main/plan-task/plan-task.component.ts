@@ -1,88 +1,74 @@
-import { Component, OnInit } from '@angular/core';
-import { IPlannTask } from 'src/app/helper/interface/IplanTask';
-import { UserService } from 'src/app/services/user/user.service';
+import { Component, OnInit } from "@angular/core";
+import { IPlannTask } from "src/app/helper/interface/IplanTask";
+import { UserService } from "src/app/services/user/user.service";
 
 @Component({
-  selector: 'app-plan-task',
-  templateUrl: './plan-task.component.html',
-  styleUrls: ['./plan-task.component.scss'],
+  selector: "app-plan-task",
+  templateUrl: "./plan-task.component.html",
+  styleUrls: ["./plan-task.component.scss"],
 })
 export class PlanTaskComponent implements OnInit {
-  editAlertShow: boolean = false;
-  plannTaskReport!: IPlannTask;
   successAlertShow: boolean = false;
   dangerAlertShow: boolean = false;
-  tasks: { value: string }[] = [];
-  editReport: boolean = true;
   showUpdateList: Boolean = false;
+  editAlertShow: boolean = false;
+  editReport: boolean = true;
+  plannTaskReport: IPlannTask = {} as IPlannTask;
+  tasks: { value: string }[] = [];
 
-  constructor(private userService: UserService) {
+  constructor(private userService: UserService) {}
+
+  ngOnInit() {
     this.userService.getPlannTaskReport().subscribe({
-      next: (res) => {
-        if (res.length >= 1) {
-          this.userService.planntaskReport.next(res[0]);
-        } else {
-          this.userService.planntaskReport.next(
-            this.userService.planTaskReport
-          );
-        }
+      next: (res: IPlannTask) => {
+        this.plannTaskReport = res;
+        this.tasks = [];
+        res.tasks.forEach((element: string) => {
+          this.tasks.push({ value: element });
+        });
+        this.editReport = res.editCount < 0;
+        this.showUpdateList = res.editCount >= 0;
       },
       error: () => {},
     });
   }
 
-  ngOnInit() {
-    this.userService.planntaskReport.subscribe((report) => {
-      this.plannTaskReport = report;
-      this.tasks = [];
-      report.tasks.forEach((element) => {
-        this.tasks.push({ value: element });
-      });
-      report.tasks.length < 1 ? this.tasks.push({ value: '' }) : '';
-      this.editReport = report.editCount < 0;
-      this.showUpdateList = !this.editReport;
-      this.editAlertShow = report.editCount > 0;
-    });
+  addInputField(): void {
+    this.tasks.push({ value: "" });
   }
 
-  addInputField() {
-    this.tasks.push({ value: '' });
-  }
-
-  editPlanReport() {
+  editPlanReport(): void {
     this.editReport = true;
     this.showUpdateList = false;
   }
 
-  submitReport() {
-    if (this.tasks.every((report) => report.value.trim() === '')) {
+  submitReport(): void {
+    if (this.tasks.every((report) => report.value.trim() === "")) {
       this.dangerAlertShow = true;
       return;
     }
-    const user = localStorage.getItem('login');
-    if (!user) return;
     this.dangerAlertShow = false;
     this.editReport = false;
     this.showUpdateList = true;
-    const oldReport = { ...this.plannTaskReport };
-    oldReport.editCount = oldReport.editCount + 1;
-    oldReport.updatedAt = new Date();
-    oldReport.userId = JSON.parse(user).id;
-    oldReport.tasks = this.tasks
-      .map((val) => val.value)
-      .filter((val) => val.trim() !== '');
-
-    this.userService.updatePlannTaskReport(oldReport).subscribe({
+    this.plannTaskReport.tasks = this.tasks
+      .filter((val: any) => val.value !== "")
+      .map((val) => val.value);
+    this.plannTaskReport.editCount = this.plannTaskReport.editCount + 1;
+    this.userService.postPlanTaskReport(this.plannTaskReport).subscribe({
       next: (res) => {
-        this.editAlertShow = res.editCount > 0;
+        this.plannTaskReport = res;
+        this.tasks = res.tasks.map((val) => ({ value: val }));
         this.successAlertShow = true;
-        this.userService.planntaskReport.next(res);
         setTimeout(() => {
           this.successAlertShow = false;
         }, 1000);
       },
-      error: () => {},
+      error: () => {
+        this.dangerAlertShow = true;
+        setTimeout(() => {
+          this.dangerAlertShow = false;
+        }, 1000);
+      },
     });
   }
-
 }

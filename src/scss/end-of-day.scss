@@ -48,12 +48,12 @@
       border: 1px solid $commonBorderColor;
       width: 100%;
       font-size: $reportInputFontSize;
-           &:active{
-       outline: 2px solid rgb(59 130 246);
-     }
-     &:focus{
-       outline: 2px solid rgb(59 130 246);
-     }
+      &:active {
+        outline: 2px solid rgb(59 130 246);
+      }
+      &:focus {
+        outline: 2px solid rgb(59 130 246);
+      }
     }
     .end-report-field-textarea {
       resize: vertical;
@@ -71,8 +71,8 @@
 .challenges-card {
   background-color: rgb(255 247 237) !important;
   border-color: rgb(254 215 170) !important;
-  padding:14px !important;
-  .report-details{
+  padding: 14px !important;
+  .report-details {
     color: rgb(225 127 14) !important;
   }
 }

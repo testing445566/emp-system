@@ -1,39 +1,30 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { Router } from '@angular/router';
-import { IRoleUser } from 'src/app/helper/interface/IuserRole';
+import { LocalstorageService } from "src/app/services/localstorage.service";
+import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
+import { Router } from "@angular/router";
+import { IRoleUser } from "src/app/helper/interface/IuserRole";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class CheckUserService {
   date = this.getLiveDate();
-  userData = {
-    id: '',
-    name: 'John doe',
-    createdAt: '10/06/2025',
-    role: 'employee',
+  userRole = new BehaviorSubject<IRoleUser>({
+    name: "John doe",
+    createdAt: "mm/dd/yyyy",
+    role: "",
     isAdmin: false,
-    curentDate: this.date,
-  };
-  userRole = new BehaviorSubject<IRoleUser>(this.userData);
+    curentDate: "mm/dd/yyyy",
+  });
 
-  constructor(private router: Router) {}
-
-  getUser() {
-    const user = localStorage.getItem('login');
-    if (user) {
-      const userDetails = JSON.parse(user);
-
-      this.userData.name = userDetails.name;
-      this.userData.createdAt = userDetails.createdAt;
-      this.userData.role = userDetails.role;
-      this.userData.isAdmin = userDetails.role === 'admin' ? true : false;
-      this.userData.id = userDetails.id;
-      this.userRole.next(this.userData);
-    } else {
-      localStorage.removeItem('login');
-      this.router.navigate(['auth']);
+  constructor(
+    private router: Router,
+    private localstorageService: LocalstorageService
+  ) {
+    const userRole: any =
+      this.localstorageService.localStorageGetItem("userRole");
+    if (userRole) {
+      this.userRole.next(JSON.parse(userRole));
     }
   }
 

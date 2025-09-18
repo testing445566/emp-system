@@ -161,7 +161,9 @@
         <div
           class="common-alert user-success-alert"
           *ngIf="
-            taskPlanned === 'Completed' && eodReport === 'Completed' ? true : false
+            taskPlanned === 'Completed' && eodReport === 'Completed'
+              ? true
+              : false
           "
         >
           <div class="alert-svg-icon">
@@ -241,7 +243,7 @@
         <div class="weekly-report-details">
           <p class="weekly-report-heading">Completion Rate</p>
           <span class="weekly-report-sub-heading"
-            >{{ ((weeklyReport / 7) * 100 | number : "1.0-0") || 0 }}%</span
+            >{{ ((weeklyReport / 7) * 100 | number: "1.0-0") || 0 }}%</span
           >
         </div>
         <div class="weekly-report-details">
@@ -252,14 +254,15 @@
         <div class="weekly-proress">
           <div class="progress-percentage marging-bottom">
             <span>Progress</span>
-            <p>{{ (weeklyReport / 7) * 100 | number : "1.0-0" }}%</p>
+            <p>{{ (weeklyReport / 7) * 100 | number: "1.0-0" }}%</p>
           </div>
           <div class="common-progress-bar">
             <div
               class="common-progress-bar-width"
               [ngStyle]="{
                 width: (weeklyReport / 7) * 100 + '%',
-                backgroundColor: (weeklyReport / 7) * 100 < 75 ? 'red' : 'green'
+                backgroundColor:
+                  (weeklyReport / 7) * 100 < 75 ? 'red' : 'green',
               }"
             ></div>
           </div>
@@ -296,7 +299,7 @@
     </div>
     <div class="common-small-card">
       <div class="small-card-svg-icon">
-        <svg 
+        <svg
           xmlns="http://www.w3.org/2000/svg"
           width="32"
           viewBox="0 0 24 24"
@@ -362,7 +365,9 @@
       <div class="small-card-details">
         <p class="small-card-heading">Compliance Rate</p>
         <p class="small-card-sub-admin-heading">
-          {{ (todaySubmissions / totalEmployees) * 100 || 0 |number:'1.0-0'}}%
+          {{
+            (todaySubmissions / totalEmployees) * 100 || 0 | number: "1.0-0"
+          }}%
         </p>
       </div>
     </div>
@@ -383,7 +388,7 @@
                 {{ report.day || daysName[i] }}
               </p>
               <span class="weekly-report-sub-heading"
-                >{{ report.total  || 0 }}/{{ totalEmployees }}</span
+                >{{ report.total || 0 }}/{{ totalEmployees }}</span
               >
             </div>
             <div class="admin-progess-report">
@@ -395,13 +400,13 @@
                     backgroundColor:
                       (report.total / totalEmployees) * 100 > 70
                         ? 'green'
-                        : 'red'
+                        : 'red',
                   }"
                 ></div>
               </div>
               <span
                 >{{
-                  ((report.total / totalEmployees) * 100 | number : "1.0-0") ||
+                  ((report.total / totalEmployees) * 100 | number: "1.0-0") ||
                     0
                 }}%</span
               >
@@ -549,7 +554,7 @@
           </div>
           <div class="recent-activity-time">
             <p class="time">{{ activity.workingHours }}h Worked</p>
-            <p>{{activity.editCount}} tasks completed</p>
+            <p>{{ activity.editCount }} tasks completed</p>
           </div>
         </div>
       </ng-container>

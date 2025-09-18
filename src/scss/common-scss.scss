@@ -31,7 +31,6 @@
   }
 }
 
-
 .common-small-card {
   padding: $cardPadding;
   border-radius: $cardBorderRadius;
@@ -42,7 +41,7 @@
   background-color: $cardBgColor;
   border: 1px solid $commonBorderColor;
   width: 100%;
-  flex-basis:285px;
+  flex-basis: 285px;
   flex-grow: 1;
   .small-card-svg-icon {
     display: flex;

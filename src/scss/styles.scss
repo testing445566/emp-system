@@ -1,16 +1,16 @@
 @use "node_modules/@ngneat/hot-toast/src/styles/styles.scss";
-// @import "./vaiable";
-// @import "./common-scss.scss";
-// @import "./sign-in.scss";
-// @import "./header.scss";
-// @import "./dashboard.scss";
-// @import "./user-management.scss";
-// @import "./compliance-report.scss";
-// @import "./all-reports.scss";
-// @import "./my-report.scss";
-// @import "./profile.scss";
-// @import "./end-of-day.scss";
-// @import "./layout/main-layout.scss";
+@import "./vaiable";
+@import "./common-scss.scss";
+@import "./sign-in.scss";
+@import "./header.scss";
+@import "./dashboard.scss";
+@import "./user-management.scss";
+@import "./compliance-report.scss";
+@import "./all-reports.scss";
+@import "./my-report.scss";
+@import "./profile.scss";
+@import "./end-of-day.scss";
+@import "./layout/main-layout.scss";
 
 * {
   padding: 0px;

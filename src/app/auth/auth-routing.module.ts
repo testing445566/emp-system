@@ -1,11 +1,11 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { SignInComponent } from './sign-in/sign-in.component';
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { SignInComponent } from "./sign-in/sign-in.component";
 
 const routes: Routes = [
-  { path: 'sign-in', component: SignInComponent },
-  { path: '', pathMatch: 'full', redirectTo: 'sign-in' },
-  { path: '**',  component: SignInComponent },
+  { path: "sign-in", component: SignInComponent },
+  { path: "", pathMatch: "full", redirectTo: "sign-in" },
+  { path: "**", component: SignInComponent },
 ];
 
 @NgModule({
